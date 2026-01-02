@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Automobiles Project - Portfolio</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;700&family=Bebas+Neue&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="global-header.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background: #0a0a0a;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* Navigation styles now in global-header.css */
+
+        /* Hero */
+        .project-hero {
+            width: 100%;
+            height: 100vh;
+            margin-top: 80px;
+        }
+
+        .project-hero img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Main Section */
+        .project-info-section {
+            padding: 8rem 5%;
+        }
+
+        .project-container {
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .project-category {
+            color: #e85d04;
+            letter-spacing: 3px;
+            margin-bottom: 1rem;
+        }
+
+        .project-title {
+            font-family: 'Bebas Neue', cursive;
+            font-size: clamp(4rem, 10vw, 8rem);
+        }
+
+        .project-subtitle {
+            font-size: 1.4rem;
+            opacity: 0.7;
+            margin-bottom: 4rem;
+        }
+
+        /* Details */
+        .project-details {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3rem;
+            padding: 4rem 0;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .detail-item h4 {
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            opacity: 0.5;
+            margin-bottom: 1rem;
+        }
+
+        /* Filming Process */
+        .objective-section {
+            background: #0f0f0f;
+            padding: 6rem 5%;
+            border-radius: 30px;
+            margin: 5rem 0;
+        }
+
+        .objective-title {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .objective-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+
+        .objective-text p {
+            line-height: 1.8;
+            opacity: 0.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .objective-list {
+            list-style: none;
+        }
+
+        .objective-list li {
+            padding-left: 2rem;
+            line-height: 2;
+            position: relative;
+            opacity: 0.8;
+        }
+
+        .objective-list li::before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: #e85d04;
+        }
+
+        /* Video Grid */
+        .video-grid-section {
+            margin: 6rem 0;
+        }
+
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+
+        .video-grid video {
+            width: 100%;
+            border-radius: 25px;
+            object-fit: cover;
+        }
+
+        /* Results */
+        .results-section {
+            background: #0f0f0f;
+            padding: 6rem 5%;
+            border-radius: 30px;
+            margin: 6rem 0;
+        }
+
+        .results-title {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .results-description p {
+            line-height: 1.8;
+            opacity: 0.8;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Bottom Navigation */
+        .project-nav {
+            display: flex;
+            justify-content: space-between;
+            padding-top: 4rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* Responsive - navigation now in global-header.css */
+        @media (max-width: 900px) {
+            .project-details,
+            .objective-content,
+            .video-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <ul class="nav-left">
+        <li><a href="about.html">ABOUT ME</a></li>
+        <li><a href="work.html">WORK</a></li>
+    </ul>
+
+    <div class="logo"><a href="portfolio.html">PORTFOLIO</a></div>
+
+    <ul class="nav-right">
+        <li><a href="services.html">SERVICES</a></li>
+        <li><a href="contact.html">CONTACT</a></li>
+    </ul>
+
+    <div class="mobile-menu-toggle" id="mobileMenuToggle">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+    <ul class="nav-links" id="navLinks">
+        <li><a href="portfolio.html">HOME</a></li>
+        <li><a href="about.html">ABOUT ME</a></li>
+        <li><a href="work.html">WORK</a></li>
+        <li><a href="services.html">SERVICES</a></li>
+        <li><a href="contact.html">CONTACT</a></li>
+    </ul>
+</nav>
+
+<section class="project-hero">
+    <img src="e2.JPG" alt="Automobile Project">
+</section>
+
+<section class="project-info-section">
+<div class="project-container">
+
+<p class="project-category">AUTOMOBILES — 2025</p>
+<h1 class="project-title">AUTOMOBILES</h1>
+<p class="project-subtitle">Showcasing performance, design, and detail</p>
+
+<div class="project-details">
+    <div class="detail-item">
+        <h4>Category</h4>
+        <p>Automotive Videography</p>
+    </div>
+    <div class="detail-item">
+        <h4>Services</h4>
+        <p>Filming, Editing, Color Grading</p>
+    </div>
+    <div class="detail-item">
+        <h4>Year</h4>
+        <p>2025</p>
+    </div>
+</div>
+
+<div class="objective-section">
+    <h2 class="objective-title">FILMING PROCESS:</h2>
+    <div class="objective-content">
+        <div class="objective-text">
+            <p>
+                I begin by understanding the vehicle, its key features, and the purpose of the shoot —
+                whether it’s for promotion, social media, or a dealership presentation.
+            </p>
+            <p>
+                The filming is organized and efficient, producing clean and consistent visuals that
+                present the vehicle accurately and professionally across all platforms.
+            </p>
+        </div>
+        <ul class="objective-list">
+            <li>Capturing exterior angles and design details</li>
+            <li>Showing interior features, comfort, and technology</li>
+            <li>Filming driving sequences and practical use</li>
+        </ul>
+    </div>
+</div>
+
+<section class="video-grid-section">
+    <div class="video-grid">
+        <video src="v1.mp4" autoplay muted loop playsinline></video>
+        <video src="v2.mp4" autoplay muted loop playsinline></video>
+        <video src="v3.mp4" autoplay muted loop playsinline></video>
+        <video src="v4.mp4" autoplay muted loop playsinline></video>
+    </div>
+</section>
+
+<div class="results-section">
+    <h2 class="results-title">RESULTS:</h2>
+    <div class="results-description">
+        <p>
+            The final videos help increase interest in the vehicle and support sales and marketing efforts.
+            The content is optimized for digital promotion, advertising, and dealership communication.
+        </p>
+        <p>
+            Clear and appealing presentation of the vehicle, higher engagement on social media and ad
+            platforms, and reusable content for listings, campaigns, and branding.
+        </p>
+        <p>
+            The result is a set of practical visual assets that improve visibility, support customer
+            decision-making, and strengthen the vehicle’s overall market appeal.
+        </p>
+    </div>
+</div>
+
+<div class="project-nav">
+    <a href="work.html">← Back to Work</a>
+    <a href="project-restaurants.html">Next Project →</a>
+</div>
+
+</div>
+</section>
+
+<!-- Global Header Script -->
+<script src="global-header.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Work - Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;700&family=Bebas+Neue&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="global-header.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background: #0a0a0a;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* Navigation styles now in global-header.css */
+
+        /* Hero Section */
+        .hero {
+            height: 70vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 5%;
+        }
+
+        .hero h1 {
+            font-family: 'Bebas Neue', cursive;
+            font-size: clamp(5rem, 12vw, 12rem);
+            line-height: 0.9;
+            letter-spacing: 2px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-top: 2rem;
+            opacity: 0.7;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            font-weight: 300;
+        }
+
+        /* Projects Grid */
+        .projects {
+            padding: 4rem 5% 8rem;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .project-card {
+            position: relative;
+            border-radius: 30px;
+            overflow: hidden;
+            height: 700px;
+            background: #1a1a1a;
+            text-decoration: none;
+            color: #fff;
+            display: block;
+        }
+
+        .project-card:nth-child(even) {
+            height: 500px;
+        }
+
+        .project-card:nth-child(1) {
+            height: 800px;
+        }
+
+        .project-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s ease, filter 0.4s;
+        }
+
+        .project-card:hover .project-image {
+            transform: scale(1.05);
+            filter: brightness(0.7);
+        }
+
+        .project-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 3rem;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent);
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            transition: all 0.4s;
+        }
+
+        .project-info {
+            flex: 1;
+        }
+
+        .project-category {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            opacity: 0.7;
+            margin-bottom: 0.5rem;
+        }
+
+        .project-title {
+            font-family: 'Bebas Neue', cursive;
+            font-size: clamp(3rem, 6vw, 6rem);
+            line-height: 0.9;
+            letter-spacing: 2px;
+            margin: 0;
+        }
+
+        .project-meta {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        .project-year {
+            font-weight: 600;
+        }
+
+        .project-description {
+            font-size: 1rem;
+            opacity: 0;
+            max-height: 0;
+            overflow: hidden;
+            margin-top: 1rem;
+            line-height: 1.6;
+            transition: all 0.4s;
+        }
+
+        .project-card:hover .project-description {
+            opacity: 0.9;
+            max-height: 100px;
+        }
+
+        /* Remove project-link styling since cards are now links */
+
+        /* Responsive - navigation now in global-header.css */
+        @media (max-width: 968px) {
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .project-card {
+                height: 500px;
+            }
+
+            .featured-project {
+                height: 600px;
+            }
+
+            .project-overlay {
+                opacity: 1;
+                background: linear-gradient(to top, rgba(10, 10, 10, 0.95), transparent);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Social Links -->
+    <div class="social-links">
+    <a class="social-link" href="https://www.instagram.com/hamza_elalaouiya" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+        <svg fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+        </svg>
+    </a>
+    <a class="social-link" href="https://wa.me/212625723418" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+        <svg fill="currentColor" viewBox="0 0 24 24">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+        </svg>
+    </a>
+    </div>
+
+    <!-- Navigation -->
+    <nav>
+        <ul class="nav-left">
+            <li><a href="about.html">ABOUT ME</a></li>
+            <li><a href="work.html">WORK</a></li>
+        </ul>
+
+        <div class="logo"><a href="portfolio.html">PORTFOLIO</a></div>
+
+        <ul class="nav-right">
+            <li><a href="services.html">SERVICES</a></li>
+            <li><a href="contact.html">CONTACT</a></li>
+        </ul>
+
+        <div class="mobile-menu-toggle" id="mobileMenuToggle">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="portfolio.html">HOME</a></li>
+            <li><a href="about.html">ABOUT ME</a></li>
+            <li><a href="work.html">WORK</a></li>
+            <li><a href="services.html">SERVICES</a></li>
+            <li><a href="contact.html">CONTACT</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div>
+            <h1>SELECTED<br>WORKS</h1>
+            <p>A showcase of my recent projects that push creative boundaries and deliver exceptional results</p>
+        </div>
+    </section>
+
+    <!-- Projects Grid -->
+    <section class="projects">
+        <div class="projects-grid">
+            <!-- Restaurants - Featured Project -->
+            <a href="project-restaurants.html" class="project-card" data-category="restaurants">
+                <img src="e3.jpg" class="project-image" alt="Restaurants">
+                <div class="project-overlay">
+                    <div class="project-info">
+                        <div class="project-category">VIDEOGRAPHY — 2025</div>
+                        <h3 class="project-title">RESTAURANTS</h3>
+                        <p class="project-description">From the sizzle of the grill to the artistry of plating, I capture the atmosphere and passion that makes each restaurant unique.</p>
+                        <div class="project-meta">
+                            <span class="project-year">2025</span>
+                        </div>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Products -->
+            <a href="project-products.html" class="project-card" data-category="products">
+                <img src="e4.JPG" class="project-image" alt="Products">
+                <div class="project-overlay">
+                    <div class="project-info">
+                        <div class="project-category">COMMERCIAL — 2025</div>
+                        <h3 class="project-title">PRODUCTS</h3>
+                        <p class="project-description">Product videography that goes beyond simple demonstrations. I create compelling narratives that showcase features and benefits.</p>
+                        <div class="project-meta">
+                            <span class="project-year">2025</span>
+                        </div>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Events -->
+            <a href="project-events.html" class="project-card" data-category="events">
+                <img src="e1.jpg" class="project-image" alt="Events">
+                <div class="project-overlay">
+                    <div class="project-info">
+                        <div class="project-category">COVERAGE — 2025</div>
+                        <h3 class="project-title">EVENTS</h3>
+                        <p class="project-description">Whether it's a corporate conference, wedding, or cultural celebration, I capture the energy and emotion with a documentary filmmaker's eye.</p>
+                        <div class="project-meta">
+                            <span class="project-year">2025</span>
+                        </div>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Automobiles -->
+            <a href="project-automobiles.html" class="project-card" data-category="automobiles">
+                <img src="e2.JPG" class="project-image" alt="Automobiles">
+                <div class="project-overlay">
+                    <div class="project-info">
+                        <div class="project-category">AUTOMOTIVE — 2025</div>
+                        <h3 class="project-title">AUTOMOBILES</h3>
+                        <p class="project-description">Automotive videography that captures the soul of each vehicle. From sleek sports cars to rugged off-roaders, showcasing design and performance.</p>
+                        <div class="project-meta">
+                            <span class="project-year">2025</span>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <!-- Global Header Script -->
+    <script src="global-header.js"></script>
+
+    <script>
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        projectCards.forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(50px)';
+            card.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+            observer.observe(card);
+        });
+
+        // Cursor-based parallax scrolling effect
+        let mouseX = 0;
+        let mouseY = 0;
+        let scrollOffset = 0;
+
+        document.addEventListener('mousemove', (e) => {
+            mouseX = (e.clientX / window.innerWidth) - 0.5;
+            mouseY = (e.clientY / window.innerHeight) - 0.5;
+        });
+
+        function animateParallax() {
+            // Apply parallax effect to project cards
+            projectCards.forEach((card, index) => {
+                const speed = (index % 2 === 0) ? 20 : -20;
+                const x = mouseX * speed;
+                const y = mouseY * speed;
+
+                // Only apply if card is visible and not being hovered
+                if (!card.matches(':hover')) {
+                    const currentTransform = card.style.transform;
+                    // Preserve existing transforms and add parallax
+                    if (currentTransform && currentTransform !== 'translateY(50px)') {
+                        card.style.transform = `translateY(0) translateX(${x}px) translateZ(${y}px)`;
+                    }
+                }
+            });
+
+            requestAnimationFrame(animateParallax);
+        }
+
+        // Start parallax animation
+        animateParallax();
+
+        // Smooth scroll effect based on cursor position
+        let isScrolling = false;
+        document.addEventListener('mousemove', (e) => {
+            if (isScrolling) return;
+
+            const scrollThreshold = 100; // pixels from top/bottom to trigger scroll
+            const scrollSpeed = 3;
+
+            if (e.clientY < scrollThreshold) {
+                // Scroll up when cursor near top
+                window.scrollBy(0, -scrollSpeed);
+            } else if (e.clientY > window.innerHeight - scrollThreshold) {
+                // Scroll down when cursor near bottom
+                window.scrollBy(0, scrollSpeed);
+            }
+        });
+    </script>
+</body>
+</html>
